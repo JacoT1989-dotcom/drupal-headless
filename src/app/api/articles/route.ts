@@ -1,17 +1,17 @@
 // src/app/api/articles/route.ts
 import { NextResponse } from "next/server";
 
-const DRUPAL_BASE_URL =
-  "https://master-4dwkbusla1dsusz49req4cxec83pnwdi.tugboatqa.com";
-
 export async function GET() {
   try {
-    const response = await fetch(`${DRUPAL_BASE_URL}/jsonapi/node/article`, {
-      headers: {
-        Accept: "application/vnd.api+json",
-      },
-      cache: "no-store",
-    });
+    const response = await fetch(
+      `${process.env.DRUPAL_BASE_URL}/jsonapi/node/article`,
+      {
+        headers: {
+          Accept: "application/vnd.api+json",
+        },
+        cache: "no-store",
+      }
+    );
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
